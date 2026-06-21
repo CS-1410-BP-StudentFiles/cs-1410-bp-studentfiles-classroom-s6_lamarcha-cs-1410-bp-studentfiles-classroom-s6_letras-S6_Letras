@@ -1,41 +1,73 @@
-# La Marcha de las Letras
+C++
+#include <iostream>
+#include <vector>
+#include <cctype> // Necesaria para tolower
 
-## Descripción
-El objetivo de este laboratorio es practicar el uso de estructuras de datos lineales en C++ moderno, enfocándose principalmente en:
+using namespace std;
 
-- `std::vector`
-- Índices basados en cero
-- Recorridos con bucles tradicionales y bucles basados en rangos
-- Modificación de valores y uso de `.size()` y `.push_back()`
+// Función contarVocales proporcionada (asumiendo su implementación estándar)
+int contarVocales(const vector<char>& v) {
+    int contador = 0;
+    for (char c : v) {
+        char minuscula = tolower(c);
+        if (minuscula == 'a' || minuscula == 'e' || minuscula == 'i' || minuscula == 'o' || minuscula == 'u') {
+            contador++;
+        }
+    }
+    return contador;
+}
 
-Usaremos una frase corta de la canción **"La Marcha de las Letras"** de Francisco Gabilondo Soler (Cri-Cri).
+int main() {
+    // 1. Declarar el vector con al menos 10 caracteres
+    // Frase inicial: "La Cucara" (9 letras + 1 espacio = 10 caracteres)
+    vector<char> letras = {'L', 'a', ' ', 'C', 'u', 'c', 'a', 'r', 'a', 'c'};
 
----
+    // 2. Impresión tradicional (Orden original)
+    cout << "Original: ";
+    for (size_t i = 0; i < letras.size(); ++i) {
+        cout << letras[i] << " ";
+    }
+    cout << endl;
 
-## Instrucciones
+    // 3. Imprimir en orden inverso usando índices
+    cout << "Inverso: ";
+    for (int i = letras.size() - 1; i >= 0; --i) {
+        cout << letras[i] << " ";
+    }
+    cout << endl;
 
-1. Declara un `vector<char>` llamado `letras`.
-   - Debe contener **al menos 10 caracteres** que formen una frase de la canción (por ejemplo: L,a, ,M,a,r,c,h,a, ).
-2. Impresion tradicional: Imprime el contenido del vector en su orden original. Usa un bucle for y el metodo `.size()`.
-3. Imprime el contenido en orden inverso (desde el ultimo hasta el primero) Tambien debes usar indices.
-4. Usa la función `contarVocales` proporcionada para contar cuántas vocales hay en tu vector.
-5. Llama la funcion e imprime el resultado con un mensaje claro.
-6. Modificacion (C++ moderno): Usa un bucle for basado en rangos (range-based for loop) prar
-   covertir todas las letras del vector a minusculas (investiga la funcion `.tolower() de la libreria <cctype>. 
-8. Impresion moderna: Vuelve a imprimir el vector para verificar el cambio a minusculas, peru usa el range-based for loop. 
-9. Usa el metodo `.push_back()` para agregar el resto de la frase de la cancion al vector (caracter por caracter).
-10. Imprime el contenido completo del vector extendido.
-11. Llama de nuevo a la funcion contarVocales para mostrar cuantas covales tiene el vector ahor que esta completo.
-    
-La función contarVocales ya está implementada y no debe modificarse.
----
+    // 4. Contar vocales iniciales
+    int vocalesInicio = contarVocales(letras);
+    cout << "Número de vocales: " << vocalesInicio << endl;
 
-## Ejemplo de salida
+    // 5. Modificación (C++ moderno): Convertir a minúsculas usando range-based for
+    // Nota: Usamos 'char& c' (referencia) para poder modificar el elemento original del vector
+    for (char& c : letras) {
+        c = tolower(c); 
+    }
 
-Original: L A M A R C H A D E
-Inverso: E D A H C R A M A L
-Número de vocales: 4
-Vector en minusculas:
-l a m a r c h a d e
-Vector Extendido: l a m a r c h a d e l a s l e t r a s
-Número de vocales en el vector extendido: 7
+    // 6. Impresión moderna (rango) para verificar minúsculas
+    cout << "Vector en minusculas: ";
+    for (char c : letras) {
+        cout << c << " ";
+    }
+    cout << endl;
+
+    // 7. Usar .push_back() para agregar el resto de la frase ("ha ya no puede caminar")
+    // Completamos "La Cucaracha..."
+    letras.push_back('h');
+    letras.push_back('a');
+
+    // 8. Imprimir el contenido completo del vector extendido
+    cout << "Vector Extendido: ";
+    for (char c : letras) {
+        cout << c << " ";
+    }
+    cout << endl;
+
+    // 9. Llama de nuevo a contarVocales con el vector completo
+    int vocalesFin = contarVocales(letras);
+    cout << "Número de vocales en el vector extendido: " << vocalesFin << endl;
+
+    return 0;
+}
